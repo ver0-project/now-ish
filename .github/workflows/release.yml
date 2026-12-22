@@ -32,7 +32,7 @@ jobs:
           token: ${{ secrets.GH_TOKEN }}
       # No dependency cache: a pull request branch can write the Actions cache, and this job publishes.
       - name: 'Setup Vite+ and install dependencies'
-        uses: voidzero-dev/setup-vp@12ac3887d08942687c0a9b09c59b320aacd7bf11 # v1.22.1
+        uses: voidzero-dev/setup-vp@18364cd6654b7cbd8e66ce9e864c858e19681f28 # v1.23.1
         with:
           node-version: 26
       - name: 'Build'
