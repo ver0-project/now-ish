@@ -12,7 +12,7 @@
 	},
 	"devDependencies": {
 		"@arethetypeswrong/core": "^0.18.5",
-		"@changesets/cli": "^2.29.8",
+		"@changesets/cli": "^3.2.0",
 		"@ver0/oxlint-config": "^2.0.4",
 		"@vitest/coverage-v8": "^5.1.2",
 		"publint": "^0.3.25",
