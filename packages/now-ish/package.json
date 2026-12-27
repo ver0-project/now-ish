@@ -46,9 +46,7 @@
 		"lint:fix": "vp lint --fix"
 	},
 	"devDependencies": {
-		"@date-fns/tz": "^1.4.1",
 		"@ver0/now-ish_date-fns": "workspace:*",
-		"date-fns": "^4.1.0",
 		"typescript": "^7.1.2"
 	},
 	"engines": {
