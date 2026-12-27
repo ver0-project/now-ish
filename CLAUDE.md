@@ -59,5 +59,10 @@ the version pull request while changesets are pending and publishes once that pu
 
 - Uses Yarn. Do not use npm.
 - Test files import the test API from `vite-plus/test`. No package depends on `vitest`.
+- Update Vite+ with the global `vp`: run `vp upgrade`, then `vp migrate`. Keep the `vite` resolution that it writes and
+  undo its other package-manager settings. Replace each `catalog:` with a plain version, because Dependabot cannot
+  update Yarn catalogs. Then remove the catalog and the added `npmPreapprovedPackages` entries from `.yarnrc.yml`, and
+  any `vitest` resolution or dependency. Run `vp install` last: it updates the lockfile. Delete the per-package
+  `.gitignore` files that `vp migrate` writes.
 - Structural or significant changes must be documented in the
   respective package's `CLAUDE.md`.
