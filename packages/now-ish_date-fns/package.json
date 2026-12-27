@@ -51,7 +51,7 @@
 	},
 	"devDependencies": {
 		"@ver0/now-ish": "workspace:*",
-		"typescript": "^7.0.2"
+		"typescript": "^7.1.2"
 	},
 	"peerDependencies": {
 		"@ver0/now-ish": "^1.1.0"
