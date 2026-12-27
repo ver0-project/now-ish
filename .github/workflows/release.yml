@@ -27,9 +27,6 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: master
-          # GitHub starts no workflow for a push or a pull request that the job token made, and the version pull
-          # request needs a CI run to pass the ci-ok check. The GH_TOKEN secret holds a personal access token.
-          token: ${{ secrets.GH_TOKEN }}
       # No dependency cache: a pull request branch can write the Actions cache, and this job publishes.
       - name: 'Setup Vite+ and install dependencies'
         uses: voidzero-dev/setup-vp@f73b5bad028718b08aaee25279c97aecd73644b3 # v1.23.2
@@ -38,10 +35,14 @@ jobs:
       - name: 'Build'
         run: yarn workspaces foreach -A run build
       - name: 'Create Release PR or Publish'
-        uses: changesets/action@a45c4d594aa4e2c509dc14a9f2b3b67ba3780d0d # v1.9.0
+        uses: changesets/action@8e7ff653316c02f4d48119ea3c54515d9625d65a # v2.2.0
         # `yarn run` is required: `yarn version` alone is the built-in Yarn command, which shadows the script.
         with:
-          publish: yarn run release
-          version: yarn run version
-        env:
-          GITHUB_TOKEN: ${{ secrets.GH_TOKEN }}
+          publish-script: yarn run release
+          version-script: yarn run version
+          # GitHub starts no workflow for a push or a pull request that the job token made, and the version pull
+          # request needs a CI run to pass the ci-ok check. The GH_TOKEN secret holds a personal access token.
+          github-token: ${{ secrets.GH_TOKEN }}
+          # constraint: a push through the GitHub API tags GITHUB_SHA, which is not the published commit when master
+          # moved before the checkout
+          push-with-git-cli: true

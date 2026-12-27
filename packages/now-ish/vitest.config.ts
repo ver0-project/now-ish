@@ -2,10 +2,7 @@ import {defineConfig} from 'vite-plus/test/config';
 
 export default defineConfig({
 	resolve: {
-		alias: {
-			'@ver0/now-ish': new URL('src/index.ts', import.meta.url).pathname,
-			'@ver0/now-ish_date-fns': new URL('../now-ish_date-fns/src/index.ts', import.meta.url).pathname,
-		},
+		tsconfigPaths: true,
 	},
 	test: {
 		include: ['src/**/*.test.ts'],
