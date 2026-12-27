@@ -16,6 +16,8 @@ coverage
 .idea
 .vscode
 .DS_Store
+/.claude/settings.local.json
+/.claude/worktrees/
 
 yarn-error.log
 .yarn/*
