@@ -9,10 +9,10 @@ on:
       - master
   workflow_dispatch:
 
-# A run on master is never cancelled: the Release workflow starts from its completion.
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+  # constraint: GitHub also cancels a pending run when a newer run joins its group, so only pull request runs share one
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
 
 permissions:
   contents: read
